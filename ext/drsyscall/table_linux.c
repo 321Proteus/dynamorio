@@ -296,7 +296,7 @@ syscall_info_t syscall_info[] = {
          {0,0, R|CT, CSTRING, .arg_name = "name"},
      }
     },
-    {{PACKNUM(-1,52,52,SYS_umount2),0},"umount2", OK, RLONG, 2,
+    {{PACKNUM(166,52,52,SYS_umount2),0},"umount2", OK, RLONG, 2,
      {
          {0,0, R|CT, CSTRING, .arg_name = "name"},
          {1, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flags"},
@@ -2300,16 +2300,88 @@ syscall_info_t syscall_info[] = {
      }
     },
 
-    /* XXX i#1019: fill these new syscalls in */
-    {{PACKNUM(295,333,361,SYS_preadv),0},"preadv", UNKNOWN, RLONG, 0, },
-    {{PACKNUM(296,334,362,SYS_pwritev),0},"pwritev", UNKNOWN, RLONG, 0, },
-    {{PACKNUM(297,335,363,SYS_rt_tgsigqueueinfo),0},"rt_tgsigqueueinfo", UNKNOWN,
-      RLONG, 0, },
-    {{PACKNUM(298,336,364,SYS_perf_event_open),0},"perf_event_open", UNKNOWN, RLONG,
-      0, },
-    {{PACKNUM(299,337,365,SYS_recvmmsg),0},"recvmmsg", UNKNOWN, RLONG, 0, },
-    {{PACKNUM(300,338,367,SYS_fanotify_init),0},"fanotify_init", UNKNOWN, RLONG, 0, },
-    {{PACKNUM(301,339,368,SYS_fanotify_mark),0},"fanotify_mark", UNKNOWN, RLONG, 0, },
+    {{PACKNUM(295,333,361,SYS_preadv),0},"preadv", OK, RLONG, 5,
+     {
+         {0, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "fd"},
+         {1, -2, R|SYSARG_SIZE_IN_ELEMENTS, sizeof(struct iovec), .arg_name = "vec"},
+         {2, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "vlen"},
+         {3, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "pos_l"},
+         {4, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "pos_h"},
+     }
+    },
+    {{PACKNUM(296,334,362,SYS_pwritev),0},"pwritev", OK, RLONG, 5,
+     {
+         {0, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "fd"},
+         {1, -2, R|SYSARG_SIZE_IN_ELEMENTS, sizeof(struct iovec), .arg_name = "vec"},
+         {2, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "vlen"},
+         {3, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "pos_l"},
+         {4, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "pos_h"},
+     }
+    },
+    {{PACKNUM(297,335,363,SYS_rt_tgsigqueueinfo),0},"rt_tgsigqueueinfo", OK, RLONG, 4,
+     {
+         {0, sizeof(pid_t), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "tgid"},
+         {1, sizeof(pid_t), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pid"},
+         {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "sig"},
+         {3, sizeof(siginfo_t), R, .arg_name = "uinfo"},
+     }
+    },
+    {{PACKNUM(298,336,364,SYS_perf_event_open),0},"perf_event_open", OK, RLONG, 5,
+     {
+         {0, SYSARG_SIZE_IN_FIELD, R, 4 /*offsetof(size)*/, .arg_name = "attr_uptr"},
+         {1, sizeof(pid_t), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pid"},
+         {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "cpu"},
+         {3, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "group_fd"},
+         {4, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(299,337,365,SYS_recvmmsg),0},"recvmmsg", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fd"},
+         {1, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "mmsg"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "vlen"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {4, sizeof(struct timespec), R, .arg_name = "timeout"},
+     }
+    },
+    {{PACKNUM(300,338,367,SYS_fanotify_init),0},"fanotify_init", OK, RLONG, 2,
+     {
+         {0, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "event_f_flags"},
+     }
+    },
+#if defined(X64)
+    {{PACKNUM(301,339,368,SYS_fanotify_mark),0},"fanotify_mark", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fanotify_fd"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {2, sizeof(uint64), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "mask"},
+         {3, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {4, 0, R|CT, CSTRING, .arg_name = "pathname"},
+     }
+    },
+#elif defined(ARM)
+    {{PACKNUM(301,339,368,SYS_fanotify_mark),0},"fanotify_mark", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fanotify_fd"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {2, sizeof(uint64), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "mask"},
+         {3, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {4, 0, R|CT, CSTRING, .arg_name = "pathname"},
+     }
+    },
+#else
+    {{PACKNUM(301,339,368,SYS_fanotify_mark),0},"fanotify_mark", OK, RLONG, 6,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fanotify_fd"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "mask_lo"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "mask_hi"},
+         {4, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {5, 0, R|CT, CSTRING, .arg_name = "pathname"},
+     }
+    },
+#endif
     {{PACKNUM(302,340,369,SYS_prlimit64),0},"prlimit64", OK, RLONG, 4,
      {
          {0, sizeof(pid_t), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pid"},
@@ -2318,18 +2390,48 @@ syscall_info_t syscall_info[] = {
          {3, sizeof(struct rlimit), W, .arg_name = "old_rlim"},
      }
     },
-    {{PACKNUM(303,341,370,SYS_name_to_handle_at),0},"name_to_handle_at", UNKNOWN,
-      RLONG, 0, },
-    {{PACKNUM(304,342,371,SYS_open_by_handle_at),0},"open_by_handle_at", UNKNOWN,
-      RLONG, 0, },
-    {{PACKNUM(305,343,372,SYS_clock_adjtime),0},"clock_adjtime", UNKNOWN, RLONG, 0, },
+    {{PACKNUM(303,341,370,SYS_name_to_handle_at),0},"name_to_handle_at", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "name"},
+         {2, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "handle"},
+         {3, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "mnt_id"},
+         {4, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flag"},
+     }
+    },
+    {{PACKNUM(304,342,371,SYS_open_by_handle_at),0},"open_by_handle_at", OK, RLONG, 3,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "mountdirfd"},
+         {1, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "handle"},
+         {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    /* As with recvmmsg, 32-bit archs get sys_clock_adjtime32 and our struct timex. */
+    {{PACKNUM(305,343,372,SYS_clock_adjtime),0},"clock_adjtime", OK, RLONG, 2,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "which_clock"},
+         {1, sizeof(struct timex), R|W, .arg_name = "utx"},
+     }
+    },
     {{PACKNUM(306,344,373,SYS_syncfs),0},"syncfs", OK, RLONG, 1,
      {
          {0, sizeof(int),SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fd"},
      }
     },
-    {{PACKNUM(307,345,374,SYS_sendmmsg),0},"sendmmsg", UNKNOWN, RLONG, 0, },
-    {{PACKNUM(308,346,375,SYS_setns),0},"setns", UNKNOWN, RLONG, 0, },
+    {{PACKNUM(307,345,374,SYS_sendmmsg),0},"sendmmsg", OK, RLONG, 4,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fd"},
+         {1, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "mmsg"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "vlen"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(308,346,375,SYS_setns),0},"setns", OK, RLONG, 2,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fd"},
+         {1, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flags"},
+     }
+    },
     {{PACKNUM(310,347,376,SYS_process_vm_readv),0},"process_vm_readv", OK, RLONG, 6,
      {
          {0, sizeof(pid_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "pid"},
@@ -2350,7 +2452,15 @@ syscall_info_t syscall_info[] = {
          {5, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flags"},
      }
     },
-    {{PACKNUM(312,349,-1,SYS_kcmp),0},"kcmp", UNKNOWN, RLONG, 0, },
+    {{PACKNUM(312,349,-1,SYS_kcmp),0},"kcmp", OK, RLONG, 5,
+     {
+         {0, sizeof(pid_t), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pid1"},
+         {1, sizeof(pid_t), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pid2"},
+         {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "type"},
+         {3, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "idx1"},
+         {4, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "idx2"},
+     }
+    },
     {{PACKNUM(313,350,-1,SYS_finit_module),0},"finit_module", OK, RLONG, 3,
      {
          {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fd"},
@@ -3114,8 +3224,7 @@ syscall_info_t syscall_info[] = {
          {1, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "arg2"},
      }
     },
-    /* XXX i#1019: fill these in (merge w/ 32-bit parallel entries above if nec) */
-    {{PACKNUM(166,-1,-1,SYS_umount2),0},"umount2", UNKNOWN, RLONG, 0, },
+    /* Never implemented, or long removed: these return ENOSYS */
     {{PACKNUM(174,-1,-1,-1),0},"create_module", UNKNOWN, RLONG, 0, },
     {{PACKNUM(177,-1,-1,-1),0},"get_kernel_syms", UNKNOWN, RLONG, 0, },
     {{PACKNUM(178,-1,-1,-1),0},"query_module", UNKNOWN, RLONG, 0, },
