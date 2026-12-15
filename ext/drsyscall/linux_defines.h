@@ -80,7 +80,8 @@
 #    include <asm/ldt.h> /* struct user_desc */
 #endif
 #include <linux/futex.h>
-#include <linux/mman.h> /* MREMAP_FIXED */
+#include <linux/time_types.h> /* struct __kernel_timespec */
+#include <linux/mman.h>       /* MREMAP_FIXED */
 
 /* ipc */
 #ifdef GLIBC_2_3_2

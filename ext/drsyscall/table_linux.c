@@ -2358,12 +2358,157 @@ syscall_info_t syscall_info[] = {
          {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flags"},
      }
     },
-    /* TODO: Fill in the ones in between. */
+    {{PACKNUM(314,351,380,SYS_sched_setattr),0},"sched_setattr", OK, RLONG, 3,
+     {
+         {0, sizeof(pid_t), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pid"},
+         {1, SYSARG_SIZE_IN_FIELD, R, 0 /*offsetof(size)*/, .arg_name = "uattr"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(315,352,381,SYS_sched_getattr),0},"sched_getattr", OK, RLONG, 4,
+     {
+         {0, sizeof(pid_t), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pid"},
+         {1, -2, W, .arg_name = "uattr"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "usize"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(316,353,382,SYS_renameat2),0},"renameat2", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "olddfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "oldname"},
+         {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "newdfd"},
+         {3, 0, R|CT, CSTRING, .arg_name = "newname"},
+         {4, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(317,354,383,SYS_seccomp),0},"seccomp", OK, RLONG, 3,
+     {
+         {0, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "op"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {2, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "uargs"},
+     }
+    },
     {{PACKNUM(318,355,384,SYS_getrandom),0},"getrandom", OK, RLONG, 3,
      {
          {0, -1, W, .arg_name = "ubuf"},
          {1, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "len"},
          {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(319,356,385,SYS_memfd_create),0},"memfd_create", OK, RLONG, 2,
+     {
+         {0, 0, R|CT, CSTRING, .arg_name = "uname"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(320,-1,401,SYS_kexec_file_load),0},"kexec_file_load", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "kernel_fd"},
+         {1, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "initrd_fd"},
+         {2, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "cmdline_len"},
+         {3, -2, R, .arg_name = "cmdline_ptr"},
+         {4, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    /* XXX: The kernel reads uattr_common and size_common only with BPF_COMMON_ATTRS
+     * in cmd, so they're left out like other optional params
+     */
+    {{PACKNUM(321,357,386,SYS_bpf),0},"bpf", OK, RLONG, 3,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "cmd"},
+         {1, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "uattr"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "size"},
+     }
+    },
+    {{PACKNUM(322,358,387,SYS_execveat),0},"execveat", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "filename"},
+         {2, sizeof(char **), R|CT, DRSYS_TYPE_CSTRARRAY, .arg_name = "argv"},
+         {3, sizeof(char **), R|CT, DRSYS_TYPE_CSTRARRAY, .arg_name = "envp"},
+         {4, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(323,374,388,SYS_userfaultfd),0},"userfaultfd", OK, RLONG, 1,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    /* XXX: cpu_id is only read with MEMBARRIER_CMD_FLAG_CPU in flags */
+    {{PACKNUM(324,375,389,SYS_membarrier),0},"membarrier", OK, RLONG, 2,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "cmd"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(325,376,390,SYS_mlock2),0},"mlock2", OK, RLONG, 3,
+     {
+         {0, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "start"},
+         {1, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "len"},
+         {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(326,377,391,SYS_copy_file_range),0},"copy_file_range", OK, RLONG, 6,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fd_in"},
+         {1, sizeof(loff_t), R|W, .arg_name = "off_in"},
+         {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fd_out"},
+         {3, sizeof(loff_t), R|W, .arg_name = "off_out"},
+         {4, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "len"},
+         {5, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(327,378,392,SYS_preadv2),0},"preadv2", OK, RLONG, 6,
+     {
+         {0, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "fd"},
+         {1, -2, R|SYSARG_SIZE_IN_ELEMENTS, sizeof(struct iovec), .arg_name = "vec"},
+         {2, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "vlen"},
+         {3, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "pos_l"},
+         {4, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "pos_h"},
+         {5, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(328,379,393,SYS_pwritev2),0},"pwritev2", OK, RLONG, 6,
+     {
+         {0, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "fd"},
+         {1, -2, R|SYSARG_SIZE_IN_ELEMENTS, sizeof(struct iovec), .arg_name = "vec"},
+         {2, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "vlen"},
+         {3, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "pos_l"},
+         {4, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "pos_h"},
+         {5, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(329,380,394,SYS_pkey_mprotect),0},"pkey_mprotect", OK, RLONG, 4,
+     {
+         {0, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "start"},
+         {1, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "len"},
+         {2, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "prot"},
+         {3, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pkey"},
+     }
+    },
+    {{PACKNUM(330,381,395,SYS_pkey_alloc),0},"pkey_alloc", OK, RLONG, 2,
+     {
+         {0, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {1, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "init_val"},
+     }
+    },
+    {{PACKNUM(331,382,396,SYS_pkey_free),0},"pkey_free", OK, RLONG, 1,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pkey"},
+     }
+    },
+    /* 32-bit archs get sys_io_pgetevents_time32, so the timeout is our struct
+     * timespec everywhere.
+     */
+    {{PACKNUM(333,385,399,SYS_io_pgetevents),0},"io_pgetevents", OK, RLONG, 6,
+     {
+         {0, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "ctx_id"},
+         {1, sizeof(long), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "min_nr"},
+         {2, sizeof(long), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "nr"},
+         {3, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "events"},
+         {4, sizeof(struct timespec), R, .arg_name = "timeout"},
+         {5, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "usig"},
      }
     },
     {{PACKNUM(334,386,398,SYS_rseq),0},"rseq", OK, RLONG, 4,
@@ -2372,6 +2517,393 @@ syscall_info_t syscall_info[] = {
          {1, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "rseq_len"},
          {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flags"},
          {3, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "sig"},
+     }
+    },
+    {{PACKNUM(335,-1,-1,-1),0},"uretprobe", OK, RLONG, 0, },
+    {{PACKNUM(336,-1,-1,-1),0},"uprobe", OK, RLONG, 0, },
+    {{PACKNUM(424,424,424,SYS_pidfd_send_signal),0},"pidfd_send_signal", OK, RLONG, 4,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pidfd"},
+         {1, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "sig"},
+         {2, sizeof(siginfo_t), R, .arg_name = "info"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(425,425,425,SYS_io_uring_setup),0},"io_uring_setup", OK, RLONG, 2,
+     {
+         {0, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "entries"},
+         {1, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "params"},
+     }
+    },
+    {{PACKNUM(426,426,426,SYS_io_uring_enter),0},"io_uring_enter", OK, RLONG, 6,
+     {
+         {0, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "fd"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "to_submit"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "min_complete"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {4, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "argp"},
+         {5, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "argsz"},
+     }
+    },
+    {{PACKNUM(427,427,427,SYS_io_uring_register),0},"io_uring_register", OK, RLONG, 4,
+     {
+         {0, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "fd"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "opcode"},
+         {2, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "arg"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "nr_args"},
+     }
+    },
+    {{PACKNUM(428,428,428,SYS_open_tree),0},"open_tree", OK, RLONG, 3,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "filename"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(429,429,429,SYS_move_mount),0},"move_mount", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "from_dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "from_pathname"},
+         {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "to_dfd"},
+         {3, 0, R|CT, CSTRING, .arg_name = "to_pathname"},
+         {4, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(430,430,430,SYS_fsopen),0},"fsopen", OK, RLONG, 2,
+     {
+         {0, 0, R|CT, CSTRING, .arg_name = "_fs_name"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(431,431,431,SYS_fsconfig),0},"fsconfig", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fd"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "cmd"},
+         {2, 0, R|CT, CSTRING, .arg_name = "_key"},
+         {3, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "_value"},
+         {4, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "aux"},
+     }
+    },
+    {{PACKNUM(432,432,432,SYS_fsmount),0},"fsmount", OK, RLONG, 3,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fs_fd"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "attr_flags"},
+     }
+    },
+    {{PACKNUM(433,433,433,SYS_fspick),0},"fspick", OK, RLONG, 3,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "path"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(434,434,434,SYS_pidfd_open),0},"pidfd_open", OK, RLONG, 2,
+     {
+         {0, sizeof(pid_t), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pid"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(435,435,435,SYS_clone3),0},"clone3", OK, RLONG, 2,
+     {
+         {0, -1, R, .arg_name = "uargs"},
+         {1, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "size"},
+     }
+    },
+    {{PACKNUM(436,436,436,SYS_close_range),0},"close_range", OK, RLONG, 3,
+     {
+         {0, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "fd"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "max_fd"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(437,437,437,SYS_openat2),0},"openat2", OK, RLONG, 4,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "filename"},
+         {2, -3, R, .arg_name = "how"},
+         {3, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "usize"},
+     }
+    },
+    /* DR's syscall headers lack most SYS_ names from here on, so we use the
+     * AArch64 numbers directly: they match the other archs.
+     */
+    {{PACKNUM(438,438,438,438),0},"pidfd_getfd", OK, RLONG, 3,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pidfd"},
+         {1, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fd"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(439,439,439,439),0},"faccessat2", OK, RLONG, 4,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "filename"},
+         {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "mode"},
+         {3, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(440,440,440,440),0},"process_madvise", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pidfd"},
+         {1, -2, R|SYSARG_SIZE_IN_ELEMENTS, sizeof(struct iovec), .arg_name = "vec"},
+         {2, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "vlen"},
+         {3, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "behavior"},
+         {4, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(441,441,441,SYS_epoll_pwait2),0},"epoll_pwait2", OK, RLONG, 6,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "epfd"},
+         {1, -2, W|SYSARG_SIZE_IN_ELEMENTS, sizeof(struct epoll_event), .arg_name = "events"},
+         {1, RET, W|SYSARG_SIZE_IN_ELEMENTS, sizeof(struct epoll_event)},
+         {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "maxevents"},
+         {3, sizeof(struct __kernel_timespec), R, .arg_name = "timeout"},
+         {4, sizeof(kernel_sigset_t), R, .arg_name = "sigmask"},
+         {5, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "sigsetsize"},
+     }
+    },
+    {{PACKNUM(442,442,442,442),0},"mount_setattr", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "path"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {3, -4, R, .arg_name = "uattr"},
+         {4, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "usize"},
+     }
+    },
+    {{PACKNUM(443,443,443,443),0},"quotactl_fd", OK, RLONG, 4,
+     {
+         {0, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "fd"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "cmd"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "id"},
+         {3, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "addr"},
+     }
+    },
+    {{PACKNUM(444,444,444,444),0},"landlock_create_ruleset", OK, RLONG, 3,
+     {
+         {0, -1, R, .arg_name = "attr"},
+         {1, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "size"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(445,445,445,445),0},"landlock_add_rule", OK, RLONG, 4,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "ruleset_fd"},
+         {1, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "rule_type"},
+         {2, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "rule_attr"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(446,446,446,446),0},"landlock_restrict_self", OK, RLONG, 2,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "ruleset_fd"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(447,447,-1,447),0},"memfd_secret", OK, RLONG, 1,
+     {
+         {0, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(448,448,448,448),0},"process_mrelease", OK, RLONG, 2,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "pidfd"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(449,449,449,449),0},"futex_waitv", OK, RLONG, 5,
+     {
+         {0, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "waiters"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "nr_futexes"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {3, sizeof(struct __kernel_timespec), R, .arg_name = "timeout"},
+         {4, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "clockid"},
+     }
+    },
+    {{PACKNUM(450,450,450,450),0},"set_mempolicy_home_node", OK, RLONG, 4,
+     {
+         {0, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "start"},
+         {1, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "len"},
+         {2, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "home_node"},
+         {3, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(451,451,451,451),0},"cachestat", OK, RLONG, 4,
+     {
+         {0, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "fd"},
+         {1, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "cstat_range"},
+         {2, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "cstat"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(452,452,452,452),0},"fchmodat2", OK, RLONG, 4,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "filename"},
+         {2, sizeof(mode_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "mode"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(453,453,453,453),0},"map_shadow_stack", OK, RLONG, 3,
+     {
+         {0, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "addr"},
+         {1, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "size"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(454,454,454,454),0},"futex_wake", OK, RLONG, 4,
+     {
+         {0, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "uaddr"},
+         {1, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "mask"},
+         {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "nr"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(455,455,455,455),0},"futex_wait", OK, RLONG, 6,
+     {
+         {0, sizeof(uint), R, .arg_name = "uaddr"},
+         {1, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "val"},
+         {2, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "mask"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {4, sizeof(struct __kernel_timespec), R, .arg_name = "timeout"},
+         {5, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "clockid"},
+     }
+    },
+    {{PACKNUM(456,456,456,456),0},"futex_requeue", OK, RLONG, 4,
+     {
+         {0, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "waiters"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {2, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "nr_wake"},
+         {3, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "nr_requeue"},
+     }
+    },
+    {{PACKNUM(457,457,457,457),0},"statmount", OK, RLONG, 4,
+     {
+         {0, SYSARG_SIZE_IN_FIELD, R, 0 /*offsetof(size)*/, .arg_name = "req"},
+         {1, -2, W, .arg_name = "buf"},
+         {2, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "bufsize"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(458,458,458,458),0},"listmount", OK, RLONG, 4,
+     {
+         {0, SYSARG_SIZE_IN_FIELD, R, 0 /*offsetof(size)*/, .arg_name = "req"},
+         {1, -2, W|SYSARG_SIZE_IN_ELEMENTS, sizeof(uint64), .arg_name = "mnt_ids"},
+         {1, RET, W|SYSARG_SIZE_IN_ELEMENTS, sizeof(uint64)},
+         {2, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "nr_mnt_ids"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(459,459,459,459),0},"lsm_get_self_attr", OK, RLONG, 4,
+     {
+         {0, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "attr"},
+         {1, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "ctx"},
+         {2, sizeof(uint), R|W, .arg_name = "size"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(460,460,460,460),0},"lsm_set_self_attr", OK, RLONG, 4,
+     {
+         {0, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "attr"},
+         {1, -2, R, .arg_name = "ctx"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "size"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(461,461,461,461),0},"lsm_list_modules", OK, RLONG, 3,
+     {
+         {0, sizeof(void *), SYSARG_INLINED, DRSYS_TYPE_POINTER, .arg_name = "ids"},
+         {1, sizeof(uint), R|W, .arg_name = "size"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(462,462,462,462),0},"mseal", OK, RLONG, 3,
+     {
+         {0, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "start"},
+         {1, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "len"},
+         {2, sizeof(unsigned long), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(463,463,463,463),0},"setxattrat", OK, RLONG, 6,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "pathname"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "at_flags"},
+         {3, 0, R|CT, CSTRING, .arg_name = "name"},
+         {4, -5, R, .arg_name = "uargs"},
+         {5, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "usize"},
+     }
+    },
+    {{PACKNUM(464,464,464,464),0},"getxattrat", OK, RLONG, 6,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "pathname"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "at_flags"},
+         {3, 0, R|CT, CSTRING, .arg_name = "name"},
+         {4, -5, R, .arg_name = "uargs"},
+         {5, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "usize"},
+     }
+    },
+    {{PACKNUM(465,465,465,465),0},"listxattrat", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "pathname"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "at_flags"},
+         {3, -4, W, .arg_name = "list"},
+         {3, RET, W},
+         {4, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "size"},
+     }
+    },
+    {{PACKNUM(466,466,466,466),0},"removexattrat", OK, RLONG, 4,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "pathname"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "at_flags"},
+         {3, 0, R|CT, CSTRING, .arg_name = "name"},
+     }
+    },
+    {{PACKNUM(467,467,467,467),0},"open_tree_attr", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "filename"},
+         {2, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+         {3, -4, R, .arg_name = "uattr"},
+         {4, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "usize"},
+     }
+    },
+    {{PACKNUM(468,468,468,468),0},"file_getattr", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "filename"},
+         {2, -3, W, .arg_name = "ufattr"},
+         {3, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "usize"},
+         {4, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "at_flags"},
+     }
+    },
+    {{PACKNUM(469,469,469,469),0},"file_setattr", OK, RLONG, 5,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "dfd"},
+         {1, 0, R|CT, CSTRING, .arg_name = "filename"},
+         {2, -3, R, .arg_name = "ufattr"},
+         {3, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "usize"},
+         {4, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "at_flags"},
+     }
+    },
+    {{PACKNUM(470,470,470,470),0},"listns", OK, RLONG, 4,
+     {
+         {0, SYSARG_SIZE_IN_FIELD, R, 0 /*offsetof(size)*/, .arg_name = "req"},
+         {1, -2, W|SYSARG_SIZE_IN_ELEMENTS, sizeof(uint64), .arg_name = "ns_ids"},
+         {1, RET, W|SYSARG_SIZE_IN_ELEMENTS, sizeof(uint64)},
+         {2, sizeof(size_t), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "nr_ns_ids"},
+         {3, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
+     }
+    },
+    {{PACKNUM(471,471,471,471),0},"rseq_slice_yield", OK, RLONG, 0, },
+    {{PACKNUM(472,472,472,472),0},"fchroot", OK, RLONG, 2,
+     {
+         {0, sizeof(int), SYSARG_INLINED, DRSYS_TYPE_SIGNED_INT, .arg_name = "fd"},
+         {1, sizeof(unsigned int), SYSARG_INLINED, DRSYS_TYPE_UNSIGNED_INT, .arg_name = "flags"},
      }
     },
 
